@@ -1,0 +1,22 @@
+{
+  "name": "primary-loan-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BondVerse Primary Loan - add a loan, fill & confirm all left tabs, and add 5 tranches. Playwright + TypeScript.",
+  "type": "module",
+  "scripts": {
+    "pretest": "node src/makeTestPdfs.mjs",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:loan": "playwright test tests/primaryLoanAddWithTranches.spec.ts",
+    "report": "playwright show-report",
+    "makepdfs": "node src/makeTestPdfs.mjs",
+    "typecheck": "tsc --noEmit",
+    "codegen": "playwright codegen https://sit-f1-bondverse.akgroup.co.in/"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
